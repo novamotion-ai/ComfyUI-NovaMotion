@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-novamotion"
+description = "Official ComfyUI custom nodes for Nova Motion Video API (Seedance 2.5, Kling 4.0 4K HDR, Wan 3.0, MAGI-2) with pre-run USD estimator and 480p Draft-to-4K promotion."
+version = "1.0.0"
+license = { text = "MIT" }
+dependencies = []
+
+[project.urls]
+Homepage = "https://novamotion.ai"
+Documentation = "https://novamotion.ai/docs"
+Repository = "https://github.com/novamotion-ai/ComfyUI-NovaMotion"
+
+[tool.comfy]
+PublisherId = "novamotion"
+DisplayName = "Nova Motion Video API"
+Icon = ""

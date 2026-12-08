@@ -1,0 +1,62 @@
+{
+  "last_node_id": 2,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "NovaMotionCostEstimate",
+      "pos": [80, 120],
+      "size": [340, 210],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        { "name": "estimated_usd", "type": "FLOAT", "links": [] },
+        { "name": "billable_seconds", "type": "INT", "links": [] },
+        { "name": "summary", "type": "STRING", "links": [] }
+      ],
+      "properties": { "Node name for S&R": "NovaMotionCostEstimate" },
+      "widgets_values": ["kling-4.0", "4k", 5, false, 0.0, false]
+    },
+    {
+      "id": 2,
+      "type": "NovaMotionVideoGenerate",
+      "pos": [460, 120],
+      "size": [420, 420],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "outputs": [
+        { "name": "video_path", "type": "STRING", "links": [] },
+        { "name": "video_url", "type": "STRING", "links": [] },
+        { "name": "task_id", "type": "STRING", "links": [] },
+        { "name": "estimated_usd", "type": "STRING", "links": [] }
+      ],
+      "properties": { "Node name for S&R": "NovaMotionVideoGenerate" },
+      "widgets_values": [
+        "kling-4.0",
+        "Ultra-detailed 4K HDR commercial tabletop macro pour of iced espresso splashing over crystal ice cubes, dramatic warm rim lighting, subtle ambient clink audio.",
+        "4k",
+        "16:9",
+        5,
+        true,
+        true,
+        false,
+        true,
+        "",
+        "https://api.novamotion.ai",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "notes": "Kling 4.0 Native 4K HDR ($0.299/s, $0 HDR surcharge). Optionally supply a public HTTPS reference_image_url and reference_audio_url (audio requires >=1 visual reference)."
+  },
+  "version": 0.4
+}
