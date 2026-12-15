@@ -77,7 +77,7 @@
   "groups": [],
   "config": {},
   "extra": {
-    "notes": "Node 3 (Draft Promote) starts bypassed (mode=4) so you can iterate at $0.049/s first, then un-bypass Node 3 to promote the winning draft_task_id to 4K."
+    "notes": "Node 3 (Draft Promote) starts bypassed (mode=4) so you can iterate at $0.0531/s Launch ($0.059/s Std) first, then un-bypass Node 3 to promote the winning draft_task_id to 4K."
   },
   "version": 0.4
 }

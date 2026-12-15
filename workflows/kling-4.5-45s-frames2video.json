@@ -1,0 +1,62 @@
+{
+  "last_node_id": 2,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "NovaMotionCostEstimate",
+      "pos": [80, 120],
+      "size": [340, 210],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        { "name": "estimated_usd", "type": "FLOAT", "links": [] },
+        { "name": "billable_seconds", "type": "INT", "links": [] },
+        { "name": "summary", "type": "STRING", "links": [] }
+      ],
+      "properties": { "Node name for S&R": "NovaMotionCostEstimate" },
+      "widgets_values": ["kling-4.5", "1080p", 10, false, 0.0, false]
+    },
+    {
+      "id": 2,
+      "type": "NovaMotionVideoGenerate",
+      "pos": [460, 120],
+      "size": [430, 430],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "outputs": [
+        { "name": "video_path", "type": "STRING", "links": [] },
+        { "name": "video_url", "type": "STRING", "links": [] },
+        { "name": "task_id", "type": "STRING", "links": [] },
+        { "name": "estimated_usd", "type": "STRING", "links": [] }
+      ],
+      "properties": { "Node name for S&R": "NovaMotionVideoGenerate" },
+      "widgets_values": [
+        "kling-4.5",
+        "Continuous 10-second 35mm cinema tracking shot down a rain-slicked twilight street, reflections shimmering in neon puddles, natural ambient city audio, smooth push-in to subject.",
+        "1080p",
+        "16:9",
+        10,
+        true,
+        false,
+        false,
+        true,
+        "",
+        "https://api.novamotion.ai",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "notes": "Kling 4.5 1080p 10s starter workflow ($0.1432/s Launch through Jan 7, 2027 UTC; $0.179/s Standard; pure output-second billing). Paste a public HTTPS first-frame URL into reference_image_url for frames2video mode."
+  },
+  "version": 0.4
+}

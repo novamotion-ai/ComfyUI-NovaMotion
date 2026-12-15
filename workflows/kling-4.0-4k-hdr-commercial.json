@@ -56,7 +56,7 @@
   "groups": [],
   "config": {},
   "extra": {
-    "notes": "Kling 4.0 Native 4K HDR ($0.299/s, $0 HDR surcharge). Optionally supply a public HTTPS reference_image_url and reference_audio_url (audio requires >=1 visual reference)."
+    "notes": "Kling 4.0 Native 4K HDR ($0.3192/s Launch / $0.399/s Std, $0 HDR surcharge). Optionally supply a public HTTPS reference_image_url and reference_audio_url (audio requires >=1 visual reference)."
   },
   "version": 0.4
 }

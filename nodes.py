@@ -7,68 +7,86 @@ import urllib.error
 import urllib.request
 import uuid
 
-# Verified Phase 1 Retail USD/sec rates (synced with shared/catalog.json, checked 2026-12-06)
+# Verified Standard Anchor USD/sec rates (synced with shared/catalog.json, checked 2026-12-16)
 PHASE1_RATES = {
-    "seedance-2.5": {
-        "no_ref": {"480p": 0.059, "720p": 0.119, "1080p": 0.299, "4k": 0.499},
-        "with_ref": {"480p": 0.038, "720p": 0.072, "1080p": 0.239, "4k": 0.349},
-        "draft": {"480p": 0.049},
-        "formula_with_ref": "output_plus_ceil_ref_sec",
+    "kling-4.5": {
+        "no_ref": {"480p": 0.050, "1080p": 0.179},
+        "with_ref": {"480p": 0.050, "1080p": 0.179},
+        "formula_with_ref": "output_sec",
         "max_billable": 45,
     },
+    "seedance-2.5": {
+        "no_ref": {"480p": 0.072, "720p": 0.159, "1080p": 0.399, "4k": 0.649},
+        "with_ref": {"480p": 0.045, "720p": 0.099, "1080p": 0.279, "4k": 0.439},
+        "draft": {"480p": 0.059},
+        "formula_with_ref": "output_plus_ceil_ref_sec",
+        "max_billable": 50,
+    },
     "seedance-2.5-flash": {
-        "no_ref": {"480p": 0.036, "720p": 0.079},
-        "with_ref": {"480p": 0.036, "720p": 0.079},
-        "formula_with_ref": "output_sec",
-        "max_billable": 30,
+        "no_ref": {"480p": 0.048, "720p": 0.105},
+        "with_ref": {"480p": 0.030, "720p": 0.066},
+        "formula_with_ref": "output_plus_ceil_ref_sec",
+        "max_billable": 50,
     },
     "seedance-2.0": {
-        "no_ref": {"480p": 0.038, "720p": 0.078, "1080p": 0.189, "4k": 0.399},
-        "with_ref": {"480p": 0.038, "720p": 0.078, "1080p": 0.189, "4k": 0.399},
-        "formula_with_ref": "output_sec",
-        "max_billable": 15,
+        "no_ref": {"480p": 0.049, "720p": 0.105, "1080p": 0.259, "4k": 0.549},
+        "with_ref": {"480p": 0.030, "720p": 0.064, "1080p": 0.159, "4k": 0.339},
+        "formula_with_ref": "output_plus_ceil_ref_sec",
+        "max_billable": 30,
     },
     "seedance-2.0-fast": {
-        "no_ref": {"480p": 0.029, "720p": 0.049},
-        "with_ref": {"480p": 0.018, "720p": 0.024},
+        "no_ref": {"480p": 0.039, "720p": 0.079},
+        "with_ref": {"480p": 0.024, "720p": 0.048},
         "formula_with_ref": "output_plus_ceil_ref_sec",
         "max_billable": 30,
     },
     "seedance-2.0-mini": {
-        "no_ref": {"480p": 0.023, "720p": 0.036},
-        "with_ref": {"480p": 0.016, "720p": 0.020},
+        "no_ref": {"480p": 0.028, "720p": 0.052},
+        "with_ref": {"480p": 0.019, "720p": 0.032},
         "formula_with_ref": "output_plus_ceil_ref_sec",
         "max_billable": 30,
     },
     "kling-4.0": {
-        "no_ref": {"720p": 0.089, "1080p": 0.129, "4k": 0.299},
-        "with_ref": {"720p": 0.089, "1080p": 0.129, "4k": 0.299},
+        "no_ref": {"720p": 0.119, "1080p": 0.179, "4k": 0.399},
+        "with_ref": {"720p": 0.119, "1080p": 0.179, "4k": 0.399},
         "formula_with_ref": "d_plus_max_d_ceil_ref",
         "max_billable": 60,
     },
     "kling-4.0-flash": {
-        "no_ref": {"720p": 0.055},
-        "with_ref": {"720p": 0.055},
+        "no_ref": {"720p": 0.069},
+        "with_ref": {"720p": 0.069},
         "formula_with_ref": "d_plus_max_d_ceil_ref",
         "max_billable": 40,
     },
+    "happywan": {
+        "no_ref": {"480p": 0.035, "720p": 0.070, "1080p": 0.140},
+        "with_ref": {"480p": 0.035, "720p": 0.070, "1080p": 0.140},
+        "formula_with_ref": "output_plus_ceil_ref_sec",
+        "max_billable": 90,
+    },
+    "happywan-prime": {
+        "no_ref": {"480p": 0.050, "720p": 0.099, "1080p": 0.199},
+        "with_ref": {"480p": 0.050, "720p": 0.099, "1080p": 0.199},
+        "formula_with_ref": "output_plus_ceil_ref_sec",
+        "max_billable": 90,
+    },
     "wan-3.0": {
-        "no_ref": {"480p": 0.029, "720p": 0.058, "1080p": 0.115},
-        "with_ref": {"480p": 0.020, "720p": 0.040, "1080p": 0.080},
+        "no_ref": {"480p": 0.035, "720p": 0.069, "1080p": 0.139},
+        "with_ref": {"480p": 0.035, "720p": 0.069, "1080p": 0.139},
         "formula_with_ref": "output_plus_ceil_ref_sec",
         "max_billable": 45,
     },
     "wan-3.0-prime": {
-        "no_ref": {"480p": 0.044, "720p": 0.090, "1080p": 0.180},
-        "with_ref": {"480p": 0.032, "720p": 0.064, "1080p": 0.128},
+        "no_ref": {"480p": 0.049, "720p": 0.099, "1080p": 0.199},
+        "with_ref": {"480p": 0.049, "720p": 0.099, "1080p": 0.199},
         "formula_with_ref": "output_plus_ceil_ref_sec",
         "max_billable": 45,
     },
     "magi-2": {
         "no_ref": {"1080p": 0.065},
         "with_ref": {"1080p": 0.065},
-        "formula_with_ref": "output_sec",
-        "max_billable": 30,
+        "formula_with_ref": "output_plus_ceil_ref_sec",
+        "max_billable": 60,
     },
 }
 
