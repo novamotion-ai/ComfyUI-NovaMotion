@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-novamotion"
-description = "Official ComfyUI custom nodes for Nova Motion Video API (Seedance 2.5, Kling 4.0 4K HDR, Wan 3.0, MAGI-2) with pre-run USD estimator and 480p Draft-to-4K promotion."
-version = "1.0.0"
+description = "Official ComfyUI custom nodes for Nova Motion Video API (13 frontier models: Kling 4.5, Kling 4.0 4K HDR, Seedance 2.5, HappyWan 45s, Wan 3.0, MAGI-2) with pre-run USD estimator and 480p Draft-to-4K promotion."
+version = "1.1.0"
 license = { text = "MIT" }
 dependencies = []
 
